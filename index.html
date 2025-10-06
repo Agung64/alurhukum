@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Alur Regulasi Pemanfaatan Aset Jalan NTT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-line {
+            position: relative;
+            text-align: center;
+        }
+        .flow-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -20px;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background-color: #0A9396;
+        }
+         .flow-arrow-down {
+            font-size: 2rem;
+            color: #0A9396;
+            line-height: 1;
+        }
+        .flow-group-connector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        .flow-group-line {
+            height: 2px;
+            background-color: #0A9396;
+            flex-grow: 1;
+        }
+        .flow-group-joint {
+            width: 20px;
+            height: 40px;
+            border-left: 2px solid #0A9396;
+            border-right: 2px solid #0A9396;
+            border-bottom: 2px solid #0A9396;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .main-connector::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background-color: #0A9396;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#005F73] mb-4">Alur Regulasi Pemanfaatan Aset Jalan</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Visualisasi proses pembentukan kebijakan dari ide strategis menjadi panduan teknis untuk pemanfaatan aset jalan provinsi di Nusa Tenggara Timur.</p>
+        </header>
+
+        <main class="space-y-16">
+            <section id="flowchart" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-center text-[#005F73] mb-8">Diagram Alur Hubungan Dokumen</h2>
+                <div class="flex flex-col items-center">
+                    <div class="w-full md:w-2/3 lg:w-1/2">
+                        <div class="bg-[#D6EAF8] border-2 border-[#3498DB] p-4 rounded-lg text-center shadow">
+                            <h3 class="font-bold text-lg text-[#005F73]">💡 Penjelasan Strategis</h3>
+                            <p class="text-sm text-gray-700">Landasan pemikiran dan justifikasi kebutuhan regulasi.</p>
+                        </div>
+                    </div>
+
+                    <div class="my-4 text-center">
+                        <div class="flow-arrow-down">↓</div>
+                        <span class="text-sm font-semibold text-[#0A9396]">melahirkan</span>
+                    </div>
+
+                    <div class="w-full md:w-2/3 lg:w-1/2 relative main-connector">
+                        <a href="2.pdf" target="_blank" class="block hover:scale-105 transition-transform duration-300" title="Klik untuk membuka dokumen Pergub">
+                            <div class="bg-[#D1F2EB] border-2 border-[#1ABC9C] p-4 rounded-lg text-center shadow">
+                                <h3 class="font-bold text-lg text-[#005F73]">📜 Pergub (Aturan Pokok)</h3>
+                                <p class="text-sm text-gray-700">Regulasi utama yang mengatur tata cara pemanfaatan dan retribusi aset.</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="w-full flex justify-center items-center my-4">
+                        <div class="flow-group-joint"></div>
+                    </div>
+                    
+                    <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+                        <div class="text-center">
+                            <div class="bg-[#FEF9E7] border-2 border-[#F1C40F] rounded-lg shadow h-full flex flex-col justify-around overflow-hidden">
+                                <a href="3.pdf" target="_blank" class="block p-4 hover:bg-yellow-100 transition-colors duration-200" title="Klik untuk membuka Lampiran I">
+                                    <h3 class="font-bold text-lg text-[#005F73]">💰 Lampiran I</h3>
+                                    <p class="text-sm text-gray-700">Rincian lengkap tarif retribusi pemanfaatan aset.</p>
+                                </a>
+                                <hr class="border-t border-yellow-400">
+                                <a href="4.pdf" target="_blank" class="block p-4 hover:bg-yellow-100 transition-colors duration-200" title="Klik untuk membuka Lampiran II">
+                                    <h3 class="font-bold text-lg text-[#005F73]">📄 Lampiran II</h3>
+                                    <p class="text-sm text-gray-700">Spesifikasi dan persyaratan teknis lainnya.</p>
+                                </a>
+                            </div>
+                            <div class="mt-2"><span class="text-sm font-semibold text-[#0A9396]">melengkapi ↑</span></div>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="5.pdf" target="_blank" class="block hover:scale-105 transition-transform duration-300 h-full" title="Klik untuk membuka Kepgub Rumija">
+                                <div class="bg-[#FDEDEC] border-2 border-[#E74C3C] p-4 rounded-lg shadow h-full">
+                                    <h3 class="font-bold text-lg text-[#005F73]">📏 Kepgub Rumija</h3>
+                                    <p class="text-sm text-gray-700">Menyediakan data kuantitatif lebar jalan sebagai dasar penetapan objek retribusi.</p>
+                                </div>
+                            </a>
+                             <div class="mt-2"><span class="text-sm font-semibold text-[#0A9396]">memperkuat ↑</span></div>
+                        </div>
+                    </div>
+
+                    <div class="my-4 text-center">
+                        <div class="flow-arrow-down">↓</div>
+                        <span class="text-sm font-semibold text-[#0A9396]">dieksekusi melalui</span>
+                    </div>
+
+                    <div class="w-full md:w-2/3 lg:w-1/2">
+                         <a href="6.pdf" target="_blank" class="block hover:scale-105 transition-transform duration-300" title="Klik untuk membuka Juknis Dinas">
+                            <div class="bg-[#EAECEE] border-2 border-[#95A5A6] p-4 rounded-lg text-center shadow">
+                                <h3 class="font-bold text-lg text-[#005F73]">🛠️ Juknis Dinas</h3>
+                                <p class="text-sm text-gray-700">Panduan operasional dan teknis bagi dinas di lapangan.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="details" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-4">Detail Tarif Pemanfaatan</h2>
+                     <p class="text-gray-600 mb-6">Lampiran Pergub merinci struktur tarif retribusi untuk berbagai jenis pemanfaatan ruang milik jalan. Visualisasi ini menunjukkan contoh perbandingan tarif tahunan per meter untuk beberapa kategori utilitas.</p>
+                    <div class="chart-container">
+                        <canvas id="tarifChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-4">Klasifikasi Lebar Ruang Milik Jalan (Rumija)</h2>
+                    <p class="text-gray-600 mb-6">Keputusan Gubernur menetapkan lebar Rumija yang menjadi dasar perhitungan retribusi. Grafik ini mengilustrasikan proporsi hipotetis ruas jalan provinsi berdasarkan klasifikasi lebarnya.</p>
+                    <div class="chart-container">
+                        <canvas id="rumijaChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="summary" class="text-center bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-[#005F73] mb-4">Kerangka Regulasi yang Komprehensif</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Alur ini menunjukkan bagaimana Pemerintah Provinsi Nusa Tenggara Timur membangun sebuah kerangka regulasi yang solid, mulai dari justifikasi strategis, aturan hukum yang jelas, didukung oleh data kuantitatif dan detail tarif, hingga panduan eksekusi yang aplikatif di lapangan.
+                </p>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t">
+            <p class="text-gray-500">Infografis dibuat pada <span id="currentDate"></span>.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('id-ID', {
+            day: 'numeric', month: 'long', year: 'numeric'
+        });
+        
+        const wrapLabel = (label, maxLength = 16) => {
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+        };
+
+        const tarifCtx = document.getElementById('tarifChart').getContext('2d');
+        const tarifLabels = [
+            'Kabel Optik Bawah Tanah', 
+            'Pipa Air Bersih PDAM', 
+            'Tiang Listrik Tegangan Rendah', 
+            'Papan Reklame Komersial'
+        ].map(label => wrapLabel(label));
+        
+        new Chart(tarifCtx, {
+            type: 'bar',
+            data: {
+                labels: tarifLabels,
+                datasets: [{
+                    label: 'Tarif Tahunan (Rp / meter)',
+                    data: [15000, 12000, 8000, 25000],
+                    backgroundColor: ['#94D2BD', '#E9D8A6', '#EE9B00', '#CA6702'],
+                    borderColor: ['#0A9396', '#CA6702', '#BB3E03', '#AE2012'],
+                    borderWidth: 1
+                }]
+            },
+            options: { ...chartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                             callback: function(value) {
+                                return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const rumijaCtx = document.getElementById('rumijaChart').getContext('2d');
+        new Chart(rumijaCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Lebar > 15m', 'Lebar 10-15m', 'Lebar < 10m'],
+                datasets: [{
+                    label: 'Proporsi Ruas Jalan',
+                    data: [45, 35, 20],
+                    backgroundColor: ['#005F73', '#0A9396', '#94D2BD'],
+                    hoverOffset: 4
+                }]
+            },
+            options: chartOptions
+        });
+    </script>
+</body>
+</html>
+
